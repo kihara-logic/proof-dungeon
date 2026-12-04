@@ -5762,7 +5762,7 @@ Object.assign(BOOKS, { // 問答帳：鍵師の問いと、フードの客の答
   qa10: { color: "#7a6a4a", notebook: true, title: () => L1(__T(2099), "Q&A notebook XI"), desc: () => L1(__T(2078), "Questions by the keysmith, answers by the hooded customer"), sections: [
     { id: "qa", h: () => L1(__T(2079), "Dialogue"), body: () => L1(__T(2100), `<p class="qa-q"><b>Question</b>　Can a machine be made that decides, for every door, whether it opens?</p><p class="qa-a"><b>Answer</b>　In general, it cannot be made. The reason cannot be checked in words alone. I have arranged the doors. Please come to the core.</p>`) } ] }
 });
-// 問答帳の頁は書庫には置かず、「冒険の記録」で読む。各頁は、その層（最初のステージの元の番号）にたどり着くと読める
+// 問答帳の頁は書庫には置かず、「冒険の記録」で読む。各頁は、その部屋（元の番号）のある層にたどり着くと読める（層の最初の部屋でなくてよい。お試しで第 17 層の最初の部屋が x-antisym に入れ替わり、x-total の問答帳 十一が読めなくなっていたため）
 const QA_AT = { qa1: "2-1", qa2: "4-1", qa3: "6-1", qa4: "5-1", qa5: "7-3", qa6: "f-barber", qa7: "9-1", qa8: "11-1", qa9: "14-1", qa11: "15-1", qa10: "x-total" }; // qa11 は寄り道 3（順序の塔）。並びの都合で「十」とし、最後の頁を「十一」にした
 const shelfIds = ak => (ARCHIVES[ak] || []).filter(id => !BOOKS[id].notebook || storyOn());
 const archKey = w => w && w.stages.length && ARCHIVES[w.stages[0].oldId] ? w.stages[0].oldId : null;
@@ -9591,7 +9591,7 @@ function revealShow() {
 function revealEnd() { const d = document.getElementById("reveal"); if (d) d.remove(); if (!PROG.revealSeen) { PROG.revealSeen = true; saveProgress(); } if (SCREEN === "play" && STAGE && STAGE.reveal) { renderShell(); if (PROB) renderMode(); } } // 盤面（反例の街など）も描き直す
 /* ================= 冒険の記録：読んだ物語を読み返す（語り・碑文・問答帳・結末） ================= */
 let REC_UI = { tab: "story", wid: null };
-const qaWorld = id => WORLDS.find(w => w.stages.length && w.stages[0].oldId === QA_AT[id]);
+const qaWorld = id => WORLDS.find(w => w.stages.some(st => st.oldId === QA_AT[id]));
 const qaOpen = id => { const w = qaWorld(id); return !!w && worldOpen(w); };
 const qaNew = () => Object.keys(QA_AT).some(id => qaOpen(id) && !(PROG.qaSeen || {})[id]);
 const memoNew = () => !!PROG.endingSeen && !PROG.memoSeen;
