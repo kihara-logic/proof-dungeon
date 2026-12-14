@@ -12,19 +12,25 @@ This repository contains two kinds of material, licensed differently:
 in index.html (including the user interface, the proof checker, the
 counterexample checkers, the data structures describing the stages and
 their formulas, and the stage explanations, hints, tutorial texts and guide
-texts) and any build or test scripts.
+texts) and any build or test scripts. The pictures listed under Content
+below are Content, not Software, even though they are embedded in
+index.html.
 
-"Content" means the narrative and expository texts created for the game,
-in both the Japanese and the English versions, wherever they appear (inside
-index.html or in separate files), namely:
+"Content" means the narrative and expository texts and the pictures
+created for the game, in both the Japanese and the English versions,
+wherever they appear (inside index.html or in separate files), namely:
   - the story texts: prologues, stage narration, clear texts, the ending,
     the chat log, inscriptions and the Q&A notebook;
   - the texts of the books in the in-game library;
+  - the pictures: the story pictures of the levels, rooms and bosses,
+    the animation in the last level and the pictures of the ending, and
+    the pixel-art pictures of the interface (for example the room list,
+    the wallpaper and the treasure chest);
   - text and PDF exports of the above (for example story-texts*.txt,
     library-books*.txt and proof-dungeon-library*.pdf).
 
 If you modify or redistribute index.html, the Software parts are covered
-by Part A and the Content parts by Part B.
+by Part A and the Content parts (texts and pictures) by Part B.
 
 
 ==========================================================================
@@ -79,9 +85,14 @@ Third-party components (not covered by this license)
 ==========================================================================
 
   - MathJax 3 (Apache License 2.0), loaded from cdnjs at run time.
-  - Fonts: Zen Old Mincho, BIZ UDPGothic, STIX Two Text, and for the
-    English version Cinzel, Cormorant Garamond and Alegreya Sans
-    (SIL Open Font License 1.1), loaded from Google Fonts at run time.
+  - Fonts loaded from Google Fonts at run time (SIL Open Font License
+    1.1): Zen Old Mincho, BIZ UDPGothic, STIX Two Text and Zen Kurenaido,
+    and for the English version Cinzel, Cormorant Garamond, Alegreya Sans
+    and Caveat.
+  - Fonts embedded in index.html (SIL Open Font License 1.1): subsets of
+    STIX Two Math, Noto Serif, Noto Sans Math and Noto Sans that contain
+    only the mathematical symbols used in the game. Their copyright
+    notices and the full text of the license are included in index.html.
   - Works cited in the library books remain under the copyright of their
     respective authors and publishers.
 
@@ -97,11 +108,17 @@ Their own licenses apply to them.
     ビルドやテストのスクリプト）は MIT ライセンスです。
     著作権表示とライセンス文を残せば、改変・再配布・商用利用を含め、
     自由に使えます。
-  - 文章（物語、書庫の書物、問答帳、チャットログなど。日本語版・
-    英語版の両方と、それらを書き出したテキスト・PDF を含む）は
-    CC BY-NC-SA 4.0 です。
+  - 文章と絵は CC BY-NC-SA 4.0 です。
+    文章は、物語、書庫の書物、問答帳、チャットログなど（日本語版・
+    英語版の両方と、それらを書き出したテキスト・PDF を含む）です。
+    絵は、層・部屋・ボスの物語の絵、最終層の演出と結末の絵、
+    部屋の一覧・壁紙・宝箱などのドット絵です（これらの絵は、
+    index.html に埋め込まれていても、ソフトウェアではなくこちらに
+    入ります）。
     作者名（木原貴行「Proof Dungeon」）とライセンスを表示し、
     非営利で、改変したものも同じライセンスで公開する限り、
     改変・再配布できます。
-  - MathJax とフォントは、それぞれ元のライセンス（Apache 2.0、
-    SIL OFL 1.1）に従います。
+  - MathJax と書体は、それぞれ元のライセンス（Apache 2.0、
+    SIL OFL 1.1）に従います。index.html に埋め込んだ記号の書体
+    （STIX Two Math、Noto Serif、Noto Sans Math、Noto Sans の一部）の
+    著作権表示とライセンスの全文は、index.html の中にあります。
