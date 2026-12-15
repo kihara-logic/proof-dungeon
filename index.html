@@ -597,7 +597,7 @@ sup.sc,.sc{color:var(--sc);font-weight:700}
 .pt-leaf.cardleaf{border:1px dashed var(--s2);border-radius:4px;padding:0 .25em}
 
 /* チュートリアル */
-.tut-btn{position:relative}
+.tut-btn{position:relative}@keyframes rfFlash{0%{box-shadow:0 0 0 3px var(--brass)}100%{box-shadow:0 0 0 3px transparent}}.rules-fold{scroll-margin-top:170px}.rules-fold.rf-flash{animation:rfFlash 1.4s ease-out;border-radius:8px}.btn.room-q{min-width:2.1em;padding-left:.45em;padding-right:.45em;border-radius:999px;font-weight:700;justify-content:center}
 .new-badge{position:absolute;top:-8px;right:-8px;background:var(--bad);color:#fff;font-size:.62rem;font-weight:700;border-radius:999px;padding:.05em .5em;line-height:1.55;animation:badge 1.6s ease-in-out infinite}
 .new-badge.in{position:static;margin-left:.45em;animation:none}
 @media (max-width:480px){#tools .new-badge{font-size:0;width:10px;height:10px;padding:0;top:-3px;right:-3px}} /* 狭い画面の上の帯では、New は小さな印に（絵のボタンを覆わない） */
@@ -1852,7 +1852,7 @@ button.ft-cell{cursor:pointer;color:var(--muted);border-style:dashed;font:inheri
 .ft-clash-why{font-size:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:4px}.ft-clash-why .kb-ic{color:var(--bad)}.ft-cell.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
 .tab-msg.endless{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px solid var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}.ft-more{color:var(--muted);font-size:1.4rem;opacity:.6}
 /* 説明の文字を隠す（いつも。全部の説明を一度に出すスイッチは置かない）。2026-12-14 のユーザーの指摘：ふつうのゲームのように、規則・ゴール・操作の説明の文を画面に出さない。
-   説明は、その物に重ねたとき（タッチは長押し。ボタンでない物は押しても）の小窓（.kb-tip。data-tip）で見る。守る・壊すの部屋：合言葉は見せ、重ねるとゴール。規則の表と遊び方は「部屋の説明」の窓と、盤の箱の下の「規則の説明」へ。
+   説明は、その物に重ねたとき（タッチは長押し。ボタンでない物は押しても）の小窓（.kb-tip。data-tip）で見る。守る・壊すの部屋：合言葉は見せ、重ねるとゴール。規則の表と遊び方は、盤の箱の下の「規則の説明」へ。
    衝突・完成は、札・石盤・地図の印と、光る「戻す」「次の道へ」「反証する」のボタンで示す（docs/game-ui-research-2026-12.md） */
 body.tx-off .tx{display:none!important}
 body.tx-off :is(#rooms .md-go,.lean-head > .note,.term-line > .note){display:none!important}
@@ -1948,9 +1948,9 @@ body.maze .hero{isolation:isolate;overflow:hidden;padding:26px 30px 24px;border:
   background:#111122 var(--px-hero-wall) left top/1200px 600px no-repeat;image-rendering:pixelated; /* 石壁と左上の灯りのドット絵（説明文の後ろは暗く） */
   box-shadow:0 0 0 2px #0d0b09,0 14px 28px rgba(0,0,0,.38)}
 body.maze .hero::before{display:none}
-body.maze .hero-grate{position:absolute;right:28px;bottom:0;width:220px;height:320px;z-index:-1;pointer-events:none;background:var(--px-hero-grate) center bottom/220px 320px no-repeat;image-rendering:pixelated}
+body.maze .hero-grate{position:absolute;right:28px;top:22px;width:220px;height:320px;z-index:-1;pointer-events:none;background:var(--px-hero-grate) center bottom/220px 320px no-repeat;image-rendering:pixelated}
 body.maze .hero-seal{width:110px;height:110px;background:var(--px-hero-seal) center/110px 110px no-repeat;image-rendering:pixelated}body.maze .hero-seal > *{display:none} /* 迷宮の紋もドット絵 */
-body.maze .hero > :not(.hero-grate){position:relative;z-index:1}
+body.maze .hero > :not(.hero-grate){position:relative;z-index:1} /* 鉄格子は上端を見出しの上から 22px に留める（一覧の説明文を小窓に移して見出しが低くなっても、上のアーチが見える。下は見出しの外へ続く。2026-12-15 のユーザーの指摘） */
 body.maze .hero .hero-title h1{color:#efdfb6;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.8)}
 body.maze .hero{contain:paint}
 .hero .pulse-new,.hero .new-badge{will-change:transform}
@@ -1960,7 +1960,7 @@ body.maze .hero .demo .turn{color:#ddb463;text-shadow:0 0 12px rgba(255,180,80,.
 body.maze .hero-rest p{max-width:min(62ch,calc(100% - 230px))}
 body.maze .hero-rest p{text-shadow:0 1px 2px rgba(0,0,0,.8)}
 body:not(.maze) .hero-grate{display:none}
-@media (max-width:640px){.hero-head{grid-template-columns:1fr;text-align:center}.hero-seal{margin:0 auto}.hero-rule{justify-content:center}body.maze .hero-rest p{max-width:none}body.maze .hero-grate{opacity:.45;right:12px;width:110px;height:160px;background-size:110px 160px}}
+@media (max-width:640px){.hero-head{grid-template-columns:1fr;text-align:center}.hero-seal{margin:0 auto}.hero-rule{justify-content:center}body.maze .hero-rest p{max-width:none}body.maze .hero-grate{opacity:.45;right:12px;top:auto;bottom:0;width:110px;height:160px;background-size:110px 160px}}
 
 /* 英語版の書体：見出しは碑文風の Cinzel、物語と小見出しは Cormorant Garamond、本文とボタンは Alegreya Sans（日本語の文字は、これまでの書体で表示） */
 html:lang(en){--sans:"Alegreya Sans","BIZ UDPGothic","PD Sans Symbols","Hiragino Sans",system-ui,sans-serif;--mincho:"Cormorant Garamond","Zen Old Mincho","PD Math Symbols","Hiragino Mincho ProN","Noto Serif JP",serif;--title:"Cinzel","Cormorant Garamond","Zen Old Mincho","PD Math Symbols",serif}
@@ -5301,7 +5301,7 @@ PREFS.kSym = false; // 「記号で見る」は廃止（標準の記法との対
 PREFS.mapView = true; // 全体地図はいつもオン（部屋だけの表示は廃止）
 function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(PREFS)); } catch (e) { /* 保存できない環境では無視 */ } }
 // 説明の文字：ふつうのゲームのように、規則・ゴール・操作の説明の文は画面に出さない（2026-12-14 のユーザーの指摘：仕様をゲーム画面に表示しない）。
-// 規則は札の記号に重ねたとき（タッチは一度押したとき・キーボードはフォーカス）の小窓の絵、説明の文は data-tip の小窓、規則の文は「部屋の説明」の窓と盤の箱の下の「規則の説明」で見る
+// 規則は札の記号に重ねたとき（タッチは一度押したとき・キーボードはフォーカス）の小窓の絵、説明の文は data-tip の小窓、規則の文は盤の箱の下の「規則の説明」で見る
 const txOff = () => true; // 説明の文字は、いつも隠す（2026-12-14 のユーザーの指摘：全部の説明を一度に出すスイッチは要らない。説明は、その物にカーソルを重ねたとき（タッチは長押し。ボタンでない物は押しても）の小窓で見る）
 document.addEventListener("toggle", e => { const f = e.target; if (f && f.classList && f.classList.contains("rules-fold") && !f.dataset.guideOpen && PREFS.rulesFold !== f.open) { PREFS.rulesFold = f.open; savePrefs(); } }, true); // 規則の説明の畳みの開け閉めを覚える
 const txApply = () => { document.body.classList.toggle("tx-off", txOff()); if (typeof sayBlank === "function") sayBlank(); };
@@ -7010,10 +7010,10 @@ function renderShell() { renderShell0(); cxJudgeCards(); }
 function renderShell0() {
   const st = STAGE, judge = st.kind === "judge";
   const headA = [WL(st.world), st.world.name, st.boss ? __T(2423) : "", st.par != null ? __T(2424, [st.par, unitOf(st)]) : "", bestText(st), proofHas(st) && !judge ? `<button type="button" class="btn small pv-btn" data-proofview="${st.pid}">${L1(__T(2425), "View the proof")}</button>` : "", st.earns ? `<span class="card-chip${cardGot(st.earns) ? " got" : ""}" title="${F(CARDS[st.earns].f).replace(/<[^>]+>/g, "")}">${ICON_CARD(cardGot(st.earns))}${cardTip(st)}</span>` : "", st.id, st.name, st.reveal && storyOn() && PROG.revealSeen ? `<button type="button" class="btn small rv-replay" data-rvreplay>${L1(__T(2426), "See the reveal again")}</button>` : "", DEBUG_CLEAR ? `<button type="button" class="btn small dbg-clear" data-cmd="dbgclear" title="${L1(__T(2427), "For testing: mark this room cleared at once")}">⚡ ${L1(__T(2428), "Instant clear (test)")}</button>` : "", st.trans ? `<div class="trans-wrap">${transPanelHTML(st)}</div>` : ""];
-  // 部屋の見出しは一行（層の名前の行と、番号・名前・式・「部屋の説明」）。語り・目標・規則は部屋の始めの窓（roomIntro）に出す。
+  // 部屋の見出しは一行（層の名前の行と、番号・名前・式・「?」（操作の案内）・「絵と語り」）。絵・語り・目標は部屋の始めの窓（roomIntro）、規則は盤の箱の下の「規則の説明」に出す。
   // 目安の手数は部屋の行にあるので見出しから外し、「未クリア」も出さない（クリアした部屋だけ記録を出す）
   const slim = __T(2422, headA.map((a, i) => i === 3 ? "" : i === 4 ? (PROG.best[st.pid] != null ? a : "") : a));
-  const introBtn = `<button type="button" class="btn small intro-again" data-roomintro title="${L1("語り・目標・規則と、操作の案内", "Story, goal, rules and the guide")}">${L1("部屋の説明", "About this room")}</button>`;
+  const introBtn = `<button type="button" class="btn small room-q" data-roomhelp aria-label="${L1("操作の案内", "How to play")}" data-tip="${tipAttr(guideKeys(st).length ? L1("操作の案内：この部屋の操作を、吹き出しで一つずつ見せます", "Guide: this room's moves, one bubble at a time") : L1("操作の案内：盤の下の「規則の説明」を開きます", "Guide: opens “The rules” below the board"))}">?</button><button type="button" class="btn small intro-again" data-roomintro>${L1("絵と語り", "Story")}</button>`;
   if (st.kind === "tower" || (judge && !PROB)) { // 終わらない時の塔（翻訳所の T-4）と鑑定の間（扉の一覧）：部屋の行が無いので、ヒントのボタンは見出しの行に置き、ヒントの文は扉の一覧・塔の下の案内の欄に出す
     app.innerHTML = `<section class="mission slim">${slim}<div class="seq-row">${introBtn}${hintBtnHTML(" small")}</div></section>` +
       (st.kind === "tower" ? `<div id="towerBox">${towerHTML()}</div>` : judgeHubHTML()) + `<div class="say" id="say"><div class="say-hints" id="hints"></div></div>` + rulesFoldHTML() +
@@ -7033,7 +7033,7 @@ function rulesFoldPlace() { // 規則の説明の畳みを、盤の箱（.play >
 }
 // 部屋の始めの窓：語り・目標（式と言葉）を見せ、閉じたら盤だけで遊ぶ。規則の説明は、この窓には置かない（盤の箱のいちばん下の「規則の説明」の畳みにある。2026-12-15 のユーザーの指摘。
 // まず絵の操作で手探りし、分からなくなったら見返す。畳みは、どの部屋でもはじめは閉じる。前に窓の中で開いておいた rulesOpen の部屋も同じ）。
-// まだクリアしていない部屋に、この遊びの間で初めて入ったときに自動で開く。見出しの「部屋の説明」でいつでも開き直せる
+// まだクリアしていない部屋に、この遊びの間で初めて入ったときに自動で開く。見出しの「絵と語り」でいつでも開き直せる
 const INTRO_SEEN = new Set();
 // 物語の絵（STORY_ART）：物語モードのときだけ、窓の最上部に出す。通常の部屋は帯、ボスの部屋と層の開始は大きな絵。飾りなので読み上げない（内容は語りの文が伝える）。閉じる「×」は絵の右上に重なる
 const sceneArt = st => storyOn() && st ? (STORY_ART.scenes || {})[st.oldId] : null; // 部屋の始めの窓の後ろに敷く、画面いっぱいの絵（18-1）
@@ -7067,7 +7067,7 @@ function roomIntroHTML() {
     `<h2><span class="sid">${st.id}</span> ${st.name}</h2>` +
     (sto ? `<p class="intro-story">${sto.t}</p>` : "") +
     `<div class="intro-goal">${PROB ? `<div class="seq">${seqHTML(PROB, turn)}</div>` : ""}<p class="story-goal">${storyGoal(st)}</p></div>` +
-    `<div class="actions">${guideKeys(st).length ? `<button type="button" class="btn" data-introguide>${L1("操作の案内を見る", "Show the guide")}</button>` : ""}<button type="button" class="btn primary" data-introgo>${L1("はじめる", "Start")}</button></div></div>`;
+    `<div class="actions"><button type="button" class="btn primary" data-introgo>${L1("はじめる", "Start")}</button></div></div>`;
 }
 function cineOn(auto) { // 始めの窓の後ろに、画面いっぱいの絵を敷く（18-1）。部屋に初めて入ったとき（auto）は、絵だけを少し見せてから窓がせり上がる
   const a = sceneArt(STAGE), o = $(".overlay"); if (!a || !o) return;
@@ -11408,15 +11408,15 @@ function openTutorial(id, si = 0) {
 
 // 遊び方：複数のページに分け、最初のページで画面の見方を図で示す
 let HELP_PAGE = 0, HELP_TIMER = null, HM_I = 0;
-// 部屋の画面の見取り図と、その番号の説明（見出しは一行・遊んでいる間の文は盤の下の案内の欄・語りと規則は「部屋の説明」の窓、の置き場所に合わせる）
+// 部屋の画面の見取り図と、その番号の説明（見出しは一行・遊んでいる間の文は盤の下の案内の欄・絵と語りは「絵と語り」の窓・規則は盤の箱の下の「規則の説明」、の置き場所に合わせる）
 const HM_ITEMS = [
   [__T(3910), __T(3911)],
   [__T(3912), L1("層の名前です。クリアした部屋では、これまでの記録と「証明を見る」（クリアした証明を見返す）も並びます。クリアの記録と定理カードは、このブラウザーに保存されます。証明の途中も自動で保存され、次に開いたとき「前回の続き」から再開できます（反例や鑑定の部屋の途中は保存されません）。",
     "The level name. In a cleared room, your record and \"View the proof\" (look back at the cleared proof) appear here too. Cleared rooms and theorem cards are saved in this browser. A proof in progress is saved automatically too, so you can resume it next time with \"previous attempt\" (refutations and judge rooms in progress are not saved).")],
   [__T(3914), __T(3915)],
   [__T(3916), __T(3917)],
-  [L1("部屋の説明", "About this room"), L1("この部屋の語りと目標、規則の説明の窓を開きます。まだクリアしていない部屋に入ると、最初にこの窓が開きます。規則の説明は畳んであるので、まず盤の上で試してみて、分からなくなったら開いてください。「操作の案内を見る」で、新しく登場したものの案内をもう一度見られます。",
-    "Opens the window with this room's story, goal and rules. It opens by itself when you enter a room you have not cleared. The rules are folded: try things on the board first, and open them when you get stuck. \"Show the guide\" replays the guide to what is new in this room.")],
+  [L1("？ と 絵と語り", "? and Story"), L1("「？」は操作の案内です。新しく登場したものの案内がある部屋では、その案内（吹き出し）をもう一度見られます。ほかの部屋では、盤の下の「規則の説明」を開きます。「絵と語り」は、この部屋の絵と語りと目標の窓を開きます。まだクリアしていない部屋に入ると、最初にこの窓が開きます。",
+    "\"?\" is the guide. In a room that introduces something new, it replays the guide (the bubbles). In other rooms, it opens \"The rules\" below the board. \"Story\" opens the window with this room's picture, story and goal. It opens by itself when you enter a room you have not cleared.")],
   [__T(3920), L1("扉の数（扉が二つ以上のときは、押すと次の扉へ）、手数と目安の手数（お手本の解き方の手数）が並び、右端に「ヒント」（押すたびに 1 段ずつ）、「戻す」（1 手戻る。Z キーでも可）と「最初から」があります。ゲームの 1 手は、推論規則の 1 回とは限りません。定義を展開する操作も 1 手に数えます。この行は、下へスクロールしても画面の上に残ります。",
     "The number of doors (with two or more doors, press it to go to the next door), and your moves and the par (the number of moves in the model solution); at the right end are Hint (one more step each time), Undo (one move back; the Z key also works) and Restart. One move in the game is not always one application of an inference rule: unfolding a definition also counts as a move. This row stays at the top of the screen when you scroll down.")],
   [__T(3922), __T(3923)],
@@ -11431,7 +11431,7 @@ function helpMock() {
   return `<div class="hm" id="hmMock" aria-hidden="true">` +
     r(0, "hm-top", `<b class="hm-logo">Proof Dungeon</b>${tl(L1("一覧", "Rooms"), L1("チュートリアル", "Tutorial"), L1("遊び方", "How to play"), L1("EN", "日本語"), L1("自動", "Auto"))}`) +
     r(1, "hm-meta", L1("第 1 層「仮定の部屋」", 'Level 1 "Rooms of Assumption"')) +
-    `<div class="hm-hrow">` + r(2, "hm-title", `<b class="hm-id">1-1</b> ${L1("二つの鍵", "Two Keys")}`) + r(3, "hm-seq", `<span class="f">${F("P")}, ${F("Q")} <span class="turn">⊢</span> ${F("P&Q")}</span>`) + r(4, "hm-intro", tl(L1("部屋の説明", "About this room"))) + `</div>` +
+    `<div class="hm-hrow">` + r(2, "hm-title", `<b class="hm-id">1-1</b> ${L1("二つの鍵", "Two Keys")}`) + r(3, "hm-seq", `<span class="f">${F("P")}, ${F("Q")} <span class="turn">⊢</span> ${F("P&Q")}</span>`) + r(4, "hm-intro", tl("?", L1("絵と語り", "Story"))) + `</div>` +
     `<div class="hm-grid"><div class="hm-plan">` +
       r(5, "hm-head", `<span>${L1("扉 1 / 1　操作 0 手（目安 3）", "Door 1 / 1　Moves 0 (par 3)")}</span>${tl(L1("ヒント", "Hint"), L1("戻す", "Undo"), L1("最初から", "Restart"))}`) +
       r(6, "hm-hall", `<div class="hm-cap">● ${L1("入口の広間", "Entrance hall")}</div><div class="hm-keys"><span class="hm-key f">${F("P")}</span><span class="hm-key f">${F("Q")}</span></div>`) +
@@ -11660,8 +11660,8 @@ document.addEventListener("click", e => {
   const kvd = t.closest("#kvDone .kv-chip"); if (kvd) { kvHi(UI.kvf === kvd.dataset.kf ? null : kvd.dataset.kf); return; } // クリア画面の「すべての階の明暗」
   const cmd = t.closest("[data-cmd]"); if (cmd) { command(cmd.dataset.cmd); return; }
   if (t.closest("[data-introgo]")) { closeModal(); introAfter(); return; }
-  if (t.closest("[data-introguide]")) { closeModal(); TRIAL_ON && STAGE && GUIDE_DO()[STAGE.pid] ? guideStartDo() : guideStart(); return; }
   if (t.closest("[data-roomintro]")) { roomIntro(); return; }
+  if (t.closest("[data-roomhelp]")) { kbTipHide(); if (guideKeys(STAGE).length) { TRIAL_ON && GUIDE_DO()[STAGE.pid] ? guideStartDo() : guideStart(); } else { const f = document.querySelector(".rules-fold"); if (f) { f.open = true; f.scrollIntoView({ block: "start", behavior: "smooth" }); f.classList.remove("rf-flash"); void f.offsetWidth; f.classList.add("rf-flash"); } } return; } // 操作の案内：案内のある部屋はその案内、無い部屋は盤の下の「規則の説明」を開く
   const gd = t.closest("[data-guide]"); if (gd) { const a = gd.dataset.guide; if (a === "start") (TRIAL_ON && STAGE && GUIDE_DO()[STAGE.pid] ? guideStartDo() : guideStart()); else if (a === "clear") guideStart(["clear"]); else if (a === "next" && GUIDE) { GUIDE.i++; guideShow(); } else if (a === "restart") { guideEnd(true); command("reset"); } else guideEnd(true); return; } // 案内の最後：札を最初に戻して、自分で
   const tu = t.closest("[data-tut]"); if (tu) { helpStop(); openTutorial(tu.dataset.tut); return; }
   const hp = t.closest("[data-helppage]"); if (hp) { openHelp(+hp.dataset.helppage); return; }
