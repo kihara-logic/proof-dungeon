@@ -2659,6 +2659,23 @@ body:not(.maze) .w-side .world-head{border-left:4px solid #5c5c5f;padding-left:1
 .tile.tile-locked .tile-status .lk{width:12px;height:12px;vertical-align:-1px;margin-right:4px}
 .indb.ind-off{opacity:.45;filter:grayscale(1);cursor:not-allowed;text-decoration:line-through}
 .tut-j .jcard{padding:8px 10px}
+.tut-j.jhall{grid-template-columns:1fr 1fr;gap:8px}
+.tut-j.jhall > [data-t="mid"]{grid-column:1/-1;order:1}
+.tut-j.jhall > .jd{min-height:0;padding:18px 28px 11px 12px;pointer-events:none;border-radius:56px 56px 6px 6px / 28px 28px 6px 6px}
+.tut-j.jhall > .jd::after,.tut-j.jhall > .jd.closed::before{border-radius:50px 50px 2px 2px / 22px 22px 2px 2px}
+.tut-j.jhall .jd-win{display:none}
+.tut-j.jhall > .jd .jhead b{font-size:.84rem}
+.tut-j.jhall > .jd.done .jd-foot{min-height:0}
+.tut-j.jhall .jd-lock{right:8px;width:18px;height:22px;margin-top:-16px;background-size:18px 22px}
+@media (max-width:640px){.tut-box:has(.tut-j.jhall){height:480px}}
+.tut-j.jhall .jcard.third{padding:6px 12px}
+.tut-j.jhall .jcard.third .jhead{font-size:.82rem}
+.tut-j.jhall .jcard.third .tw-third{margin:3px 0 6px;font-size:.9rem}
+.tut-j.jhall .jd-foot{position:static;margin-top:8px;min-height:62px;align-items:flex-start}
+.tut-j.jhall .jd-acts{flex-direction:column;gap:5px}
+.tut-j.jhall .jd-acts .btn{min-height:28px;font-size:.78rem;padding:2px 6px}
+.tut-j.jhall .jd-seal{margin:6px auto 0;font-size:.82rem}
+body.sf .tut-j.jhall > .jd{min-height:0;padding:14px 24px 12px 12px}
 .tut-tp{max-width:320px;margin:0}
 .tut-kcol .tw-dots{font-size:1.1rem;line-height:1}
 .tut-plan .tut-kcol:has(.tw-dots){zoom:.78}
@@ -11545,16 +11562,22 @@ const TXR = (a, b) => `<div class="tut-evrow"><span>${a}</span><b>${b}</b></div>
 const KPANEL = (...rows) => `<div class="tut-proof tut-ev" data-t="proof">${rows.join("")}</div>`;
 const KPLAN = inner => `<div class="tut-plan" data-t="plan">${inner}</div>`;
 
+// 見本の扉：鑑定の間と同じ扉の絵。扉を押すと「証明する」「反例を作る」が出て、反例を作ると印が押される
+const TJD = (t, name) => `<div class="jcard jd" data-t="c${t}"><span class="jd-win" aria-hidden="true"></span><span class="jd-lock" aria-hidden="true"></span><div class="jd-body"><div class="jhead"><b>${name}</b></div></div>` +
+  `<div class="jd-foot" data-t="f${t}"><span class="jd-acts"><span class="btn small" data-t="p${t}">${JKEY_I}${L1("証明する", "Prove")}</span><span class="btn small" data-t="b${t}">${KBI.hammer}${L1("反例を作る", "Refute")}</span></span></div></div>`;
+const TJHALL = inner => `<div class="judge jhall tut-j">${inner}</div>`;
+const TJREF = (t, third) => [{ move: "c" + t }, { click: 1 }, { cls: ["c" + t, "sel"] }, { wait: 350 }, { move: "b" + t }, { click: 1 }, { cls: ["c" + t, "sel", false] }, { cls: ["c" + t, "done"] }, { cls: ["c" + t, "ng"] }, { cls: ["c" + t, "closed", !!third] },
+  { html: ["f" + t, `<span class="jres jd-seal refuted">${third ? L1("⛌ 閉ざされた", "⛌ Closed") : L1("✗ 証明できない", "✗ Unprovable")}</span>`] }];
 // チュートリアル「第三の道」：17-5 をクリアする前は、道が閉ざされるところまで（第三の道そのものは見せない）
 const TW_TEASER = { title: __T(834), steps: [
     { h: __T(2373), text: __T(3619),
-      html: KPLAN(__T(3620)) + KPANEL(TXR(__T(3621), __T(3622)), TXR(__T(3623), "……")),
-      script: [{ cap: __T(3624) }, { move: "bA" }, { click: 1 }, { html: ["rA", __T(3625)] }, { cls: ["cA", "closed"] }, { move: "bN" }, { click: 1 }, { html: ["rN", __T(3625)] }, { cls: ["cN", "closed"] }, { wait: 400 }, { cap: __T(3626) }, { wait: 2200 }] },
+      html: KPLAN(TJHALL(TJD("A", __T(3154)) + TJD("N", __T(3156)))) + KPANEL(TXR(__T(3621), __T(3622)), TXR(__T(3623), "……")),
+      script: [{ cap: __T(3624) }, ...TJREF("A", true), { wait: 300 }, ...TJREF("N", true), { wait: 400 }, { cap: __T(3626) }, { wait: 2200 }] },
   ]};
 const TW_FULL = { title: __T(834), steps: [
     { h: __T(3627), text: __T(3628),
-      html: KPLAN(__T(3629)) + KPANEL(TXR(__T(3621), __T(3622)), TXR(__T(3623), __T(3630))),
-      script: [{ cap: __T(3624) }, { move: "bA" }, { click: 1 }, { html: ["rA", __T(3625)] }, { cls: ["cA", "closed"] }, { move: "bN" }, { click: 1 }, { html: ["rN", __T(3625)] }, { cls: ["cN", "closed"] }, { wait: 500 },
+      html: KPLAN(TJHALL(TJD("A", __T(3154)) + `<div data-t="mid"></div>` + TJD("N", __T(3156)))) + KPANEL(TXR(__T(3621), __T(3622)), TXR(__T(3623), __T(3630))),
+      script: [{ cap: __T(3624) }, ...TJREF("A", true), { wait: 300 }, ...TJREF("N", true), { wait: 500 },
                { html: ["mid", __T(3631)] }, { cap: __T(834) }, { move: "go" }, { click: 1 }, { wait: 1800 }] },
   ]};
 const TUTORIALS = {
@@ -11730,8 +11753,8 @@ const TUTORIALS = {
   ]},
   indep: { title: __T(3811), steps: [
     { h: __T(3812), text: __T(3813),
-      html: KPLAN(__T(3814)) + KPANEL(TXR(__T(3815), __T(3816)), TXR(__T(3817), __T(3818)), TXR(__T(3819), __T(3820))),
-      script: [{ cap: __T(3821) }, { move: "bA" }, { click: 1 }, { html: ["rA", __T(3822)] }, { cls: ["cA", "done"] }, { wait: 600 }, { cap: __T(3823) }, { move: "bN" }, { click: 1 }, { html: ["rN", __T(3822)] }, { cls: ["cN", "done"] }, { cap: __T(3824) }, { wait: 2200 }] },
+      html: KPLAN(TJHALL(TJD("A", __T(3155)) + TJD("N", __T(3157)))) + KPANEL(TXR(__T(3815), __T(3816)), TXR(__T(3817), __T(3818)), TXR(__T(3819), __T(3820))),
+      script: [{ cap: __T(3821) }, ...TJREF("A"), { wait: 600 }, { cap: __T(3823) }, ...TJREF("N"), { cap: __T(3824) }, { wait: 2200 }] },
   ]},
   get thirdway() { return PROG && PROG.best && PROG.best["core-5"] != null ? TW_FULL : TW_TEASER; }, // 第三の道は、17-5 をクリアするまでは見せない
   struct: { title: __T(3825), steps: [
