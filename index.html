@@ -5220,7 +5220,7 @@ function renderPT(n, cx) {
    まだ開いていない扉は sorry にする。Mathlib なしの Lean 4 で通る書き方だけを使う */
 const LSUB = "₀₁₂₃₄₅₆₇₈₉";
 const lnName = x => x[0] + x.slice(1).replace(/[0-9]/g, d => LSUB[+d]);
-const leanOK = () => !!(STAGE && STAGE.world && !STAGE.world.extra); // 試作版：Extra World（クリプキモデル）以外
+const leanOK = () => !!(STAGE && STAGE.world); // 証明の部屋なら、寄り道・隠し層も（反例を作る画面には Lean の欄が出ない）
 const leanOn = () => !!PREFS.leanMode && leanOK();
 const leanCX = cx => leanOn() ? { ...cx, lean: true } : cx; // 証明図の規則の横に、対応するタクティクを添える
 let LMODE = { nat: false, typed: false, leDef: false }; // いまの問題の書き方（自然数か、型の注記が要るか、≤ を定義で書くか）
@@ -7503,7 +7503,7 @@ function truthGraphHTML(roots, val, opt) {
     (opt.static ? "" : __T(2536));
 }
 // 構造の評価の頂点に重ねると、表の中でその住人に関わる欄が色づく
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest) return;
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || kbLastPtr === "touch") return;
   const n = t.closest(".tg-node[data-res]"); document.querySelectorAll(".res-hl").forEach(x => x.classList.remove("res-hl")); if (!n) return;
   const d = n.dataset.res, has = k => k.split(",").includes(d);
   document.querySelectorAll("[data-rel]").forEach(b => { const tup = b.dataset.rel.split(":")[1] || ""; if (has(tup)) b.classList.add("res-hl"); });
@@ -7527,11 +7527,11 @@ function kvHi(k) { // 全階：同じ式のチップと、その式が光る塔�
   if (!k) return;
   document.querySelectorAll("#kEval .kv-chip, #kvDone .kv-chip").forEach(c => { if (c.dataset.kf !== k) return; c.classList.add("kv-hl"); const fl = c.closest(".floor"); if (fl && c.classList.contains("kv-lit")) { fl.classList.add("kv-on"); const t = document.querySelector(`#kmodel .floor[data-floor="${fl.dataset.floor}"]`); if (t) t.classList.add("kv-on"); } });
 }
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH()) return; /* タッチでは、一度目のタップの予告を使う */ const cd = t.closest("#kmodel .tab-card[data-sf]"); const fk = cd ? cd.dataset.sf : ttChooseKey(); if (fk !== UI.ttFocusKey) { UI.ttFocusKey = fk; ttFocus(fk); } });
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH()) return; /* タッチでは、一度目のタップの予告を使う */ const jj = t.closest("#kmodel .kbj[data-tab]"); // 継ぎ目に乗せた札の、規則の表の欄を光らせる
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH() || kbLastPtr === "touch") return; /* タッチでは、一度目のタップの予告を使う */ const cd = t.closest("#kmodel .tab-card[data-sf]"); const fk = cd ? cd.dataset.sf : ttChooseKey(); if (fk !== UI.ttFocusKey) { UI.ttFocusKey = fk; ttFocus(fk); } });
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH() || kbLastPtr === "touch") return; /* タッチでは、一度目のタップの予告を使う */ const jj = t.closest("#kmodel .kbj[data-tab]"); // 継ぎ目に乗せた札の、規則の表の欄を光らせる
   let rk = null; if (jj && R && R.tab) { const c = R.tab.cards.find(x => x.id === +jj.dataset.tab); if (c) rk = kRuleKey(c); }
   if (rk !== UI.rkHover) { UI.rkHover = rk; document.querySelectorAll("#kmodel .kt-rt td").forEach(td => td.classList.toggle("kt-rule-hov", !!rk && td.dataset.rk === rk)); } });
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH()) return; /* タッチでは、一度目のタップの予告を使う */ const j = t.closest("#kmodel .kbj[data-tab]");
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || !TRIAL_ON || TOUCH() || kbLastPtr === "touch") return; /* タッチでは、一度目のタップの予告を使う */ const j = t.closest("#kmodel .kbj[data-tab]");
   const hold = R && R.tab && R.tab.choose ? String(R.tab.choose.id) : null; // 割り始めた札があれば、その予告を出したままにする
   const want = j ? j.dataset.tab : hold;
   if (want !== UI.ttGhostOn) { UI.ttGhostOn = want; if (want != null) ttGhost(+want); else ttGhostClear(); }
@@ -7539,7 +7539,7 @@ document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.c
   document.querySelectorAll("#kEval .tt-ghost [data-gopt]").forEach(el => el.classList.toggle("tt-gsel", k != null && el.dataset.gopt === String(k))); });
 document.addEventListener("focusin", e => { const j = e.target && e.target.closest && e.target.closest("#kmodel .kbj[data-tab]"); if (TRIAL_ON && j) { UI.ttGhostOn = j.dataset.tab; ttGhost(+j.dataset.tab); } });
 document.addEventListener("focusout", e => { if (TRIAL_ON && e.target && e.target.closest && e.target.closest("#kmodel .kbj[data-tab]")) { UI.ttGhostOn = null; ttGhostClear(); } });
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest) return; const c = t.closest("#kEval .kv-chip, #kvDone .kv-chip"); if (c) kvHi(c.dataset.kf); else if (UI && UI.kvf && t.closest("#kEval, #kvDone") && !t.closest(".kv-chip")) kvHi(null); });
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || kbLastPtr === "touch") return; const c = t.closest("#kEval .kv-chip, #kvDone .kv-chip"); if (c) kvHi(c.dataset.kf); else if (UI && UI.kvf && t.closest("#kEval, #kvDone") && !t.closest(".kv-chip")) kvHi(null); });
 let KHI_ON = false;
 function kHi(el) { // el：計算の図の頂点（data-kw などを持つ）。null なら色を消す
   UI.khi = el ? { kw: el.dataset.kw, kcone: el.dataset.kcone, kwit: el.dataset.kwit } : null;
@@ -7555,7 +7555,7 @@ function kHiApply(h) {
   const at = card(w); if (at) at.classList.add("k-at");
   if (h.kwit != null) { const c = card(+h.kwit); if (c) c.classList.add("k-wit"); }
 }
-document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest) return; const el = t.closest("#kEval [data-kw]"); if (el) kHi(el); else if (KHI_ON && !t.closest("#kEval")) kHi(null); });
+document.addEventListener("mouseover", e => { const t = e.target; if (!t || !t.closest || kbLastPtr === "touch") return; const el = t.closest("#kEval [data-kw]"); if (el) kHi(el); else if (KHI_ON && !t.closest("#kEval")) kHi(null); });
 document.addEventListener("focusin", e => { const el = e.target && e.target.closest && e.target.closest("#kEval [data-kw]"); if (el) kHi(el); });
 function evAnimate() {
   const box = $("#kEval"), verdict = $("#kVerdict"); if (!box) return;
@@ -7823,7 +7823,9 @@ function kbTipShow(j) { // 札の継ぎ目（割ったあとの札の絵）と�
 function kbTipHide() { clearTimeout(kbTipT); if (kbTipEl) kbTipEl.remove(); if (SAYHELP) sayHelpSet(null); document.querySelectorAll('[aria-describedby="kbTip"], [aria-describedby="sayHelpLine"]').forEach(e => e.removeAttribute("aria-describedby")); }
 function kbTipLater() { clearTimeout(kbTipT); kbTipT = setTimeout(kbTipHide, 160); }
 const kbJointOf = e => e.target && e.target.closest ? e.target.closest("#kmodel .kbj[data-tab], [data-tip]") : null; // 近い方（継ぎ目の中なら継ぎ目）
-let kbLastPtr = "mouse"; document.addEventListener("pointerdown", e => { kbLastPtr = e.pointerType || "mouse"; }, true); // 指かマウスかは、直前に押したポインターで決める（Safari では指で押しても click の pointerType が mouse になる。2026-12-15 に WebKit の検査で分かった）
+let kbLastPtr = "mouse", kbTouchXY = null; document.addEventListener("pointerdown", e => { kbLastPtr = e.pointerType || "mouse"; kbTouchXY = kbLastPtr === "touch" ? { x: e.clientX, y: e.clientY } : null; }, true);
+const kbMouseBack = e => { if (e.pointerType === "mouse" && kbLastPtr === "touch" && (!kbTouchXY || Math.hypot(e.clientX - kbTouchXY.x, e.clientY - kbTouchXY.y) > 10)) kbLastPtr = "mouse"; }; // 指で押したあと WebKit が押した所に送るマウスの合図は指のまま。押した所から離れて動くマウスは、本物のマウス（指とマウスの両方を使う機械）
+document.addEventListener("pointerover", kbMouseBack, true); document.addEventListener("pointermove", kbMouseBack, true); // 指かマウスかは、直前に押したポインターで決める（Safari では指で押しても click の pointerType が mouse になる。2026-12-15 に WebKit の検査で分かった）
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-tip]") : null; if (!t || kbLastPtr === "mouse" || t.closest(TIP_PRESS)) return; kbTipShow(t); }); // タッチ：ボタンでない物は、押すと説明の小窓（扉などの押せる物は、長押し）
 // 押したあとの描き直しやスクロールで、止まったままのマウスの下に来た物の説明は出さない（直前の推論を隠すため。2026-12-16）。そこからマウスを動かしたら出す
 let kbMXY = null, kbPend = null;
@@ -7834,7 +7836,7 @@ let kbMute = null;
 const tipPressKey = j => { const b = j && j.closest(TIP_PRESS); return b ? b.id || b.dataset.cmd || b.dataset.tab || b.dataset.tip || j.dataset.tip || "" : null; };
 document.addEventListener("click", e => { const j = kbJointOf(e) || (SAYHELP && e.target && e.target.contains && e.target.contains(SAYHELP.el) ? SAYHELP.el : null); if (!j || !tipSays(j) || !j.closest(TIP_PRESS)) return;
   kbMute = kbLastPtr === "mouse" && e.detail ? tipPressKey(j) : null; kbPend = null; kbTipHide(); }, true);
-document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const j = kbJointOf(e), still = !!kbMXY && e.clientX === kbMXY.x && e.clientY === kbMXY.y; kbPend = null;
+document.addEventListener("pointerover", e => { if (e.pointerType === "touch" || kbLastPtr === "touch") return; const j = kbJointOf(e), still = !!kbMXY && e.clientX === kbMXY.x && e.clientY === kbMXY.y; kbPend = null;
   if (kbMute !== null && !still && tipPressKey(j) !== kbMute) kbMute = null;
   if (!j || (kbMute !== null && tipPressKey(j) === kbMute)) return;
   if (tipSays(j)) { const same = tipSame(e.target); if (same) { SAYHELP.el = same; clearTimeout(kbTipT); } return; } // 部屋の画面では、マウスを少し（0.5 秒）止めたときに出す（restGo）
@@ -7845,11 +7847,11 @@ function restGo() { restT = 0; if (SCREEN !== "play" || !restXY || drag || docum
   const j = kbJointOf({ target: el }); if (kbMute !== null && tipPressKey(j) === kbMute) return;
   if (SAYREST && el.closest("main") && (SAYREST.bad || !j)) { const r = SAYREST; sayHelpSet(r.html, el, false, r.bad); if (SAYHELP) SAYHELP.rest = true; return; }
   if (j && tipSays(j) && !j.matches(".kbj[data-tab]")) kbTipShow(j); } // 札の継ぎ目は、紋章と地図の見本が絵で見せる
-document.addEventListener("pointermove", e => { if (e.pointerType === "touch" || SCREEN !== "play") return; if (restXY && Math.hypot(e.clientX - restXY.x, e.clientY - restXY.y) < 4) return; restXY = { x: e.clientX, y: e.clientY }; clearTimeout(restT); restT = setTimeout(restGo, TIP_REST); }, true);
+document.addEventListener("pointermove", e => { if (e.pointerType === "touch" || kbLastPtr === "touch" || SCREEN !== "play") return; if (restXY && Math.hypot(e.clientX - restXY.x, e.clientY - restXY.y) < 4) return; restXY = { x: e.clientX, y: e.clientY }; clearTimeout(restT); restT = setTimeout(restGo, TIP_REST); }, true);
 ["pointerdown", "wheel", "keydown"].forEach(k => document.addEventListener(k, () => clearTimeout(restT), { capture: true, passive: true }));
-document.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; kbMXY = { x: e.clientX, y: e.clientY };
+document.addEventListener("pointermove", e => { if (e.pointerType === "touch" || kbLastPtr === "touch") return; kbMXY = { x: e.clientX, y: e.clientY };
   if (!kbPend || Math.hypot(e.clientX - kbPend.x, e.clientY - kbPend.y) < 4) return; const j = kbPend.j; kbPend = null; if (j.isConnected && kbJointOf(e) === j) kbTipShow(j); }, true);
-document.addEventListener("pointerout", e => { const j = kbJointOf(e); if (!j || e.pointerType === "touch" || (e.relatedTarget && j.contains(e.relatedTarget))) return;
+document.addEventListener("pointerout", e => { const j = kbJointOf(e); if (!j || e.pointerType === "touch" || kbLastPtr === "touch" || (e.relatedTarget && j.contains(e.relatedTarget))) return;
   const same = tipSame(e.relatedTarget); if (same) { SAYHELP.el = same; return; } kbTipLater(); }, true);
 // キーボード（Tab）でも小窓を見られるように（2026-12-15）：小窓を持つ文字の物（合言葉・凡例・見出しなど）は Tab で止まる物にする（tabindex="0"）。
 // ボタンなどの中にある物（扉の式・ボタンの中の言葉）は、そのボタンに Tab で来たときに、中の小窓を出す（中に一つだけあるとき）。Esc で閉じる
@@ -9683,7 +9685,8 @@ function judgeView(key) {
   const keep = { PROB, PROBF, PROB_ATOMS, S, R, mode: UI.mode };
   const back = UI.judge.solved && Object.keys(UI.judge.solved).every(k => UI.judge.solved[k]) && STAGE.parts.every(p => UI.judge.solved[p.key]);
   PROB = part; PROBF = { prem: part.prem.map(parse), goal: parse(part.goal) }; PROB_ATOMS = atomsOf([...PROBF.prem, PROBF.goal]);
-  const head = `<h2>${v.kind === "proof" ? L1(__T(3037, [key]), `The proof of door ${key}`) : L1(__T(3038, [key]), `The counterexample for door ${key}`)}</h2><p>${seqHTML(part, part.real ? "⊢" : "⊬")}</p>`;
+  const way = STAGE.thirdWay ? (key === "A" ? __T(3352) : __T(3353)) : null; // 第三の道の部屋では「扉」でなく「道」（札の名前「道：A を証明する」に合わせる）
+  const head = `<h2>${v.kind === "proof" ? (way ? L1(`${way}の証明`, `The proof for ${way.replace(/^The /, "the ")}`) : L1(__T(3037, [key]), `The proof of door ${key}`)) : (way ? L1(`${way}の反例`, `The counterexample for ${way.replace(/^The /, "the ")}`) : L1(__T(3038, [key]), `The counterexample for door ${key}`))}</h2><p>${seqHTML(part, part.real ? "⊢" : "⊬")}</p>`;
   const close = `<div class="actions"><button class="btn primary" type="button" data-cmd="close">${L1(__T(2114), "Close")}</button></div>`;
   let html = "", after = null;
   try {
@@ -10497,7 +10500,7 @@ function judgePartSolved(how) {
   UI.judge.solved[key] = how; delete UI.judge.saved[key]; UI.judge.sel = null;
   PROB = null; S = null; R = null; HIST = []; HISTR = [];
   const all = STAGE.parts.every(p => UI.judge.solved[p.key]);
-  if (STAGE.thirdWay) { renderTools(); renderShell(); window.scrollTo(0, 0); toast(all ? __T(3350) : __T(3351, [key === "A" ? __T(3352) : __T(3353)])); return; }
+  if (STAGE.thirdWay) { renderTools(); renderShell(); window.scrollTo(0, 0); if (!txOff()) toast(all ? __T(3350) : __T(3351, [key === "A" ? __T(3352) : __T(3353)])); return; } // 説明の文字を隠すときは、知らせの文を出さない（閉ざした道の札に「この掟からは証明できない」が刻まれ、両方なら第三の道が現れる。スマートフォンでは知らせが札に重なっていた）
   if (all) { PROG.best[STAGE.pid] = 1; saveProgress(); }
   renderTools(); renderShell(); window.scrollTo(0, 0);
   if (!all && STAGE.indep) { if (txOff()) jcardNudge(key); else toast(__T(3354, [key])); return; }
@@ -11975,7 +11978,7 @@ function helpMock() {
       r(8, "hm-say", L1("ヒント 1：扉の ∧ をタップ", "Hint 1: tap the ∧ of the door")) +
     `</div>` + r(9, "hm-proof", `<div class="hm-cap hm-pcap"><span>${L1("証明図", "Proof tree")}</span><span class="hm-sws"><i>Lean</i><i>${L1("証明項", "Proof term")}</i></span></div><div class="ptr">${TH("P&Q", true)}</div><div class="hm-cap">▸ ${L1("操作の記録", "Move log")}</div>`) + `</div></div>`;
 }
-document.addEventListener("pointerover", e => { const li = e.pointerType === "mouse" && e.target.closest && e.target.closest(".hm-legend [data-hmgo]"); if (li) hmGo(+li.dataset.hmgo); }); // 遊び方の見取り図：説明の項目を指すと、その部分が光る
+document.addEventListener("pointerover", e => { const li = e.pointerType === "mouse" && kbLastPtr !== "touch" && e.target.closest && e.target.closest(".hm-legend [data-hmgo]"); if (li) hmGo(+li.dataset.hmgo); }); // 遊び方の見取り図：説明の項目を指すと、その部分が光る
 function hmGo(i) {
   HM_I = i;
   document.querySelectorAll("#hmMock [data-hm]").forEach(el => el.classList.toggle("hl", +el.dataset.hm === i));
@@ -12360,7 +12363,7 @@ document.addEventListener("click", e => {
 document.addEventListener("pointermove", e => { if (typeof UI === "object" && UI) UI.ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
 document.addEventListener("pointerdown", e => { if (SCREEN === "play" && e.target.closest && e.target.closest("#rooms, #kmodel, .room-tools, .plan-bar")) sayNoteClear(); }, true); // 次の操作を始めたら、前の知らせを消す
 document.addEventListener("pointerover", e => {
-  if (e.pointerType !== "mouse" || SCREEN !== "play" || drag || !S || !PROB || UI.mode === "refute") return;
+  if (e.pointerType !== "mouse" || kbLastPtr === "touch" || SCREEN !== "play" || drag || !S || !PROB || UI.mode === "refute") return; // 指で押したあとに WebKit が送るマウスの pointerover では、下見をしない
   const t = e.target.closest ? e.target : e.target.parentElement;
   const pick = t.closest("[data-scope-pick]");
   const n = pick ? +pick.dataset.scopePick : null;
